@@ -40,5 +40,6 @@ fn main() {
     }
     assert(kv_prefix::scoped_range(log, 6, "", "", out) == 1 && out.len == 3);
     assert(kv_prefix::prefix_range(log, 7, "", out) == 8 && out.len == 3);
+    for rc in 9 { assert(kv_prefix::prefix_diagnostic(rc).len > 0); }
     assert(kv_prefix::prefix_diagnostic(8) == "future revision"); print("E2E OK");
 }
